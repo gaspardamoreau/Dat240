@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAT240</title>
+<meta name="description" content="A small project: an average surfer, a camera and an old 1972 Datsun 240Z, driving the Atlantic coast.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:#000;font-family:'Andale Mono','Noto Sans Mono',ui-monospace,Menlo,monospace}
+a,button{font-family:inherit}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:48px;background:#000;transition:opacity .5s ease}
+.stage.off{opacity:0;pointer-events:none}
+.bar{width:min(280px,60%);height:4px;background:#1F1E1C;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#F7C93B;animation:fill 2.4s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fill{to{width:100%}}
+.lang{opacity:0;pointer-events:none;gap:32px;padding:32px 20px;transition:opacity .5s ease}
+.lang.on{opacity:1;pointer-events:auto}
+.card{width:100%;max-width:560px;padding:clamp(24px,5vw,48px);background:#fff;color:#000;display:flex;flex-direction:column;gap:32px;box-shadow:8px 8px 0 #F29A2E}
+.card h1{margin:0;font-weight:400;font-size:clamp(24px,5.8vw,34px);line-height:1}
+.card p{margin:6px 0 0;font-size:18px;line-height:1.1;color:#55524C}
+.opt{display:flex;align-items:center;gap:20px;min-height:64px;padding:0 24px;border:2px solid #000;background:#fff;color:#000;font-weight:600;font-size:20px;box-shadow:5px 5px 0 #F7C93B;cursor:pointer;text-align:left;width:100%}
+.opt:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 #F7C93B}
+.opt .n{flex:1} .opt .c{font-size:14px;letter-spacing:.14em}
+.note{margin:0;max-width:560px;text-align:center;color:#8C877E;font-size:13px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="stage" id="loader">
+<img src="assets/logo.png" alt="DAT240" style="width:min(360px,70%);height:auto;display:block">
+<div class="bar" role="progressbar" aria-label="Loading"><i></i></div>
+</div>
+<div class="stage lang" id="lang">
+<img src="assets/logo.png" alt="DAT240" style="width:200px;height:auto;display:block">
+<div class="card" role="dialog" aria-label="Choose your language">
+<div><h1>Choose your language</h1><p lang="fr">Choisissez votre langue</p></div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<button class="opt" data-lang="fr" lang="fr"><span aria-hidden="true" style="display:flex;width:40px;height:27px;border:1px solid #D6D3CC"><span style="flex:1;background:#0055A4"></span><span style="flex:1;background:#fff"></span><span style="flex:1;background:#EF4135"></span></span><span class="n">Français</span><span class="c">FR</span></button>
+<button class="opt" data-lang="en" lang="en"><span aria-hidden="true" style="position:relative;display:block;width:40px;height:27px;border:1px solid #D6D3CC;background:repeating-linear-gradient(to bottom,#B22234 0px,#B22234 2.08px,#fff 2.08px,#fff 4.15px)"><span style="position:absolute;left:0;top:0;width:17px;height:14.5px;background:#3C3B6E"></span></span><span class="n">English</span><span class="c">EN</span></button>
+</div>
+</div>
+<p class="note" style="color:#8C877E">You can switch language anytime · Vous pouvez changer de langue à tout moment</p>
+</div>
+<script>
+setTimeout(function(){document.getElementById('loader').classList.add('off');document.getElementById('lang').classList.add('on')},2600);
+document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){
+ try{localStorage.setItem('dat240_lang',b.getAttribute('data-lang'))}catch(e){}
+ location.href=(innerWidth<=600)?'phone.html':'desktop.html';
+})});
+</script>
+</body>
+</html>
